@@ -1,5 +1,5 @@
-
 import os
+import sys
 import subprocess
 import cv2
 import numpy as np
@@ -11,9 +11,8 @@ DEHAZE_SCRIPT = os.path.join(
     BASE_DIR, "DehazeFormer", "infer_image.py"
 )
 
-DEHAZE_PYTHON = os.path.join(
-    BASE_DIR, "dehaze_env", "Scripts", "python.exe"
-)
+# Use the current Python interpreter on Windows and Linux
+DEHAZE_PYTHON = sys.executable
 
 
 def dark_channel(image, radius=7):
