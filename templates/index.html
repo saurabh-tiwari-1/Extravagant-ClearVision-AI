@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Extravagant ClearVision AI - AI-powered road visibility analysis, image enhancement and road-safety guidance.">
+    <meta name="theme-color" content="#080d18">
+
+    <title>Extravagant ClearVision AI | See Beyond the Fog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="site-shell">
+
+    <!-- NAVIGATION -->
+    <header class="navbar" id="home">
+
+        <a class="brand" href="#home">
+            <span class="brand-symbol">◉</span>
+            <span class="brand-copy">
+                <strong>EXTRAVAGANT</strong>
+                <span>CLEARVISION <b>AI</b></span>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#showcase" class="nav-link">Explore</a>
+            <a href="#analyze" class="nav-link">AI Studio</a>
+            <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <a class="nav-cta" href="#analyze">
+            Start analyzing <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-banner">
+
+            <div class="hero-noise"></div>
+
+            <div class="hero-copy">
+
+                <span class="hero-kicker">
+                    <i></i> AI ROAD VISIBILITY PLATFORM
+                </span>
+
+                <h1>
+                    SEE BEYOND<br>
+                    <span>THE FOG.</span>
+                </h1>
+
+                <p>
+                    Turn challenging road images into useful visibility
+                    insights with computer vision, image enhancement
+                    and Adaption AI.
+                </p>
+
+                <a class="hero-button" href="#analyze">
+                    ANALYZE A ROAD IMAGE <span>↗</span>
+                </a>
+
+                <div class="hero-meta">
+                    <span>COMPUTER VISION</span>
+                    <b></b>
+                    <span>DEHAZING</span>
+                    <b></b>
+                    <span>ROAD SAFETY AI</span>
+                </div>
+
+            </div>
+
+
+            <div class="hero-photo-wrap">
+
+                <div class="photo-slot hero-photo-slot">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/hero-road.png') }}"
+                        alt="Foggy road scene for ClearVision AI"
+                    >
+                </div>
+
+                <div class="hero-photo-tag">
+                    <span class="live-dot"></span>
+                    CLEARVISION VISUAL LAB
+                    <b>01 / 04</b>
+                </div>
+
+            </div>
+
+            <div class="hero-bottomline">
+                <span>INTELLIGENT ROAD VISIBILITY</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- CAPABILITIES -->
+        <section class="quick-strip">
+
+            <a href="#showcase">
+                <span class="quick-icon quick-cyan">◉</span>
+                <b>Fog analysis</b>
+            </a>
+
+            <a href="#showcase">
+                <span class="quick-icon quick-purple">✧</span>
+                <b>Image dehazing</b>
+            </a>
+
+            <a href="#showcase">
+                <span class="quick-icon quick-green">⌁</span>
+                <b>Road insights</b>
+            </a>
+
+            <a href="#showcase">
+                <span class="quick-icon quick-orange">✳</span>
+                <b>AI guidance</b>
+            </a>
+
+            <a href="#analyze">
+                <span class="quick-icon quick-blue">↗</span>
+                <b>Analyze image</b>
+            </a>
+
+        </section>
+
+<!-- FEATURED 3D CAROUSEL -->
+<section class="popular-carousel-section" id="popular">
+
+    <div class="carousel-heading">
+        <div>
+            <span class="section-eyebrow">EXPLORE THE PLATFORM</span>
+            <h2>Discover <span>ClearVision.</span></h2>
+        </div>
+
+        <div class="carousel-categories">
+            <span class="category-active">Most popular</span>
+            <span>Visibility</span>
+            <span>Enhancement</span>
+            <span>Road safety</span>
+        </div>
+    </div>
+
+    <div class="carousel-stage" id="carouselStage">
+
+        <article class="carousel-card">
+            <img src="{{ url_for('static', filename='images/showcase/road-01.png') }}" alt="Fog analysis">
+            <div class="carousel-card-content">
+                <span>01 / VISIBILITY</span>
+                <h3>Fog Analysis</h3>
+                <p>Explore low-visibility road conditions.</p>
+            </div>
+        </article>
+
+        <article class="carousel-card">
+            <img src="{{ url_for('static', filename='images/showcase/road-02.png') }}" alt="Night visibility">
+            <div class="carousel-card-content">
+                <span>02 / NIGHT VISION</span>
+                <h3>Night Visibility</h3>
+                <p>Explore challenging night scenes.</p>
+            </div>
+        </article>
+
+        <article class="carousel-card">
+            <img src="{{ url_for('static', filename='images/showcase/road-03.png') }}" alt="Image enhancement">
+            <div class="carousel-card-content">
+                <span>03 / IMAGE LAB</span>
+                <h3>Image Enhancement</h3>
+                <p>Discover enhanced road imagery.</p>
+            </div>
+        </article>
+
+        <article class="carousel-card">
+            <img src="{{ url_for('static', filename='images/showcase/road-04.png') }}" alt="Road insights">
+            <div class="carousel-card-content">
+                <span>04 / ROAD INTELLIGENCE</span>
+                <h3>Road Insights</h3>
+                <p>Understand visual road conditions.</p>
+            </div>
+        </article>
+
+        <article class="carousel-card">
+            <img src="{{ url_for('static', filename='images/showcase/road-05.png') }}" alt="Road safety">
+            <div class="carousel-card-content">
+                <span>05 / AI GUIDANCE</span>
+                <h3>Safety Guidance</h3>
+                <p>Explore AI-generated safety suggestions.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="carousel-controls">
+        <button type="button" id="carouselPrev" aria-label="Previous card">←</button>
+
+        <div class="carousel-counter">
+            <span id="carouselCurrent">01</span>
+            <span class="counter-divider">/</span>
+            <span>05</span>
+        </div>
+
+        <button type="button" id="carouselNext" aria-label="Next card">→</button>
+    </div>
+
+</section>
+
+
+        <!-- SHOWCASE SECTION -->
+        <section class="showcase-section page-wrap" id="showcase">
+
+            <div class="section-title-row">
+
+                <div>
+                    <span class="section-eyebrow">
+                        EXPLORE CLEARVISION
+                    </span>
+
+                    <h2>
+                        Built for the road <span>ahead.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Explore foggy-road examples, image enhancement
+                    and road visibility scenarios.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <div class="photo-slot card-photo photo-cyan">
+                        <img
+                            src="{{ url_for('static', filename='images/showcase/road-01.png') }}"
+                            alt="Dense fog road scene"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="feature-card-info">
+                        <span class="card-index">01 / VISIBILITY</span>
+                        <h3>Foggy road scenes</h3>
+                        <p>
+                            Explore low-visibility road environments.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="photo-slot card-photo photo-violet">
+                        <img
+                            src="{{ url_for('static', filename='images/showcase/road-02.png') }}"
+                            alt="Night driving conditions"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="feature-card-info">
+                        <span class="card-index">02 / NIGHT MODE</span>
+                        <h3>Night visibility</h3>
+                        <p>
+                            Explore night scenes with headlights and haze.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="photo-slot card-photo photo-orange">
+                        <img
+                            src="{{ url_for('static', filename='images/showcase/road-03.png') }}"
+                            alt="Road image enhancement example"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="feature-card-info">
+                        <span class="card-index">03 / ENHANCEMENT</span>
+                        <h3>Image enhancement</h3>
+                        <p>
+                            Explore examples of enhanced road imagery.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="photo-slot card-photo photo-green">
+                        <img
+                            src="{{ url_for('static', filename='images/showcase/road-04.png') }}"
+                            alt="Road condition example"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="feature-card-info">
+                        <span class="card-index">04 / ROAD INSIGHT</span>
+                        <h3>Road condition insights</h3>
+                        <p>
+                            Visualize road conditions through image analysis.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BLACK CTA BANNER -->
+        <section class="black-cta-band">
+
+            <div class="page-wrap black-cta-inner">
+
+                <div>
+                    <span class="section-eyebrow light-eyebrow">
+                        YOUR ROAD. YOUR DATA. CLEARER INSIGHTS.
+                    </span>
+
+                    <h2>
+                        Make every image<br>
+                        <span>more informative.</span>
+                    </h2>
+                </div>
+
+                <a href="#analyze" class="light-button">
+                    OPEN AI STUDIO <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMAGE GALLERY -->
+        <section class="gallery-section page-wrap">
+
+            <div class="section-title-row compact-title-row">
+
+                <div>
+                    <span class="section-eyebrow">
+                        PROJECT GALLERY
+                    </span>
+
+                    <h2>
+                        Your road imagery <span>wall.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    A collection of road visibility and enhancement examples.
+                </p>
+
+            </div>
+
+
+            <div class="gallery-grid">
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-05.png') }}"
+                        alt="Traffic in fog"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-06.png') }}"
+                        alt="Low-light road"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-07.png') }}"
+                        alt="Highway conditions"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-08.png') }}"
+                        alt="Road image enhancement"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-09.png') }}"
+                        alt="Roadside visibility"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="photo-slot gallery-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/showcase/road-10.png') }}"
+                        alt="Clear road example"
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI ANALYSIS STUDIO -->
+        <section class="analysis-section page-wrap" id="analyze">
+
+            <div class="section-title-row analysis-title-row">
+
+                <div>
+                    <span class="section-eyebrow">
+                        CLEARVISION AI STUDIO
+                    </span>
+
+                    <h2>
+                        Analyze your <span>road image.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Upload an image to run computer-vision analysis,
+                    image enhancement and Adaption AI recommendations.
+                </p>
+
+            </div>
+
+
+            <div class="studio-layout">
+
+                <!-- UPLOAD FORM -->
+                <section class="upload-card">
+
+                    <div class="panel-topline">
+                        <span>IMAGE INPUT / 01</span>
+                        <span class="panel-status">READY WHEN YOU ARE</span>
+                    </div>
+
+                    <h3>Start with a road image</h3>
+
+                    <p class="panel-description">
+                        Choose JPG, JPEG, PNG or WEBP.
+                        Maximum file size: 10 MB.
+                    </p>
+
+
+                    <form
+                        id="uploadForm"
+                        enctype="multipart/form-data"
+                    >
+
+                        <label
+                            for="imageInput"
+                            class="upload-area"
+                            id="uploadArea"
+                        >
+
+                            <span class="upload-symbol">⇧</span>
+
+                            <strong>Drop your image here</strong>
+
+                            <span class="upload-helper">
+                                or <em>browse files</em> from your device
+                            </span>
+
+                            <span class="upload-formats">
+                                <b>JPG</b>
+                                <b>JPEG</b>
+                                <b>PNG</b>
+                                <b>WEBP</b>
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            hidden
+                            required
+                        >
+
+
+                        <!-- IMAGE PREVIEW -->
+                        <div
+                            id="previewContainer"
+                            class="preview-container hidden"
+                        >
+
+                            <div class="preview-heading">
+                                <span>SELECTED IMAGE</span>
+                                <span class="preview-ready">READY</span>
+                            </div>
+
+                            <img
+                                id="imagePreview"
+                                src=""
+                                alt="Selected original road image"
+                            >
+
+                            <p id="fileName"></p>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            id="analyzeBtn"
+                            class="primary-btn"
+                        >
+                            <span>Analyze with ClearVision AI</span>
+                            <span>↗</span>
+                        </button>
+
+                    </form>
+
+
+                    <!-- LOADING -->
+                    <div
+                        id="loading"
+                        class="loading hidden"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        <div class="spinner"></div>
+
+                        <div>
+                            <strong>Analyzing your image</strong>
+
+                            <p>
+                                Inspecting visual conditions and
+                                preparing AI recommendations…
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <!-- ERROR -->
+                    <div
+                        id="errorMessage"
+                        class="error-message hidden"
+                        role="alert"
+                    ></div>
+
+
+                    <p class="upload-footnote">
+                        ⓘ Your uploaded image is processed by the application.
+                    </p>
+
+                </section>
+
+
+                <!-- WORKFLOW INFORMATION -->
+                <aside class="studio-aside">
+
+                    <div class="workflow-card">
+
+                        <span class="aside-kicker">HOW IT WORKS</span>
+
+                        <h3>
+                            From image<br>
+                            to insight.
+                        </h3>
+
+                        <div class="workflow-step">
+                            <b>01</b>
+                            <span>
+                                <strong>Upload</strong>
+                                <small>Add a road image</small>
+                            </span>
+                            <i>↗</i>
+                        </div>
+
+                        <div class="workflow-step">
+                            <b>02</b>
+                            <span>
+                                <strong>Analyze</strong>
+                                <small>Inspect visual conditions</small>
+                            </span>
+                            <i>↗</i>
+                        </div>
+
+                        <div class="workflow-step">
+                            <b>03</b>
+                            <span>
+                                <strong>Review</strong>
+                                <small>Explore results and guidance</small>
+                            </span>
+                            <i>↗</i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="studio-note">
+                        <span>✳</span>
+
+                        <p>
+                            <strong>Original evidence stays visible.</strong>
+                            <br>
+                            Enhanced imagery is shown separately so you
+                            can compare it with your original upload.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS RESULTS -->
+        <section
+            id="resultsSection"
+            class="results-section page-wrap hidden"
+        >
+
+            <div class="section-title-row results-title-row">
+
+                <div>
+                    <span class="section-eyebrow">
+                        YOUR ANALYSIS REPORT
+                    </span>
+
+                    <h2>
+                        Road intelligence <span>results.</span>
+                    </h2>
+                </div>
+
+                <span class="report-tag">
+                    <i></i> ANALYSIS COMPLETE
+                </span>
+
+            </div>
+
+
+            <!-- BEFORE / AFTER -->
+            <section
+                id="enhancedResult"
+                class="enhanced-section hidden"
+            >
+
+                <div class="subsection-heading">
+
+                    <div>
+                        <span class="panel-topline-text">
+                            IMAGE LAB / 02
+                        </span>
+
+                        <h3>Original vs enhanced</h3>
+                    </div>
+
+                    <p>
+                        Compare both versions side by side.
+                    </p>
+
+                </div>
+
+
+                <div class="image-comparison">
+
+                    <article class="comparison-card">
+
+                        <div class="comparison-heading">
+                            <h4>Original image</h4>
+                            <span class="image-label">BEFORE</span>
+                        </div>
+
+                        <div class="comparison-image-wrapper">
+                            <img
+                                id="originalResultImage"
+                                src=""
+                                alt="Original foggy road image"
+                            >
+                        </div>
+
+                        <p class="image-caption">
+                            Unmodified uploaded image
+                        </p>
+
+                    </article>
+
+
+                    <article class="comparison-card">
+
+                        <div class="comparison-heading">
+                            <h4>Enhanced image</h4>
+                            <span class="image-label enhanced-label">
+                                AFTER AI
+                            </span>
+                        </div>
+
+                        <div class="comparison-image-wrapper">
+                            <img
+                                id="enhancedResultImage"
+                                src=""
+                                alt="AI-enhanced road image"
+                            >
+                        </div>
+
+                        <p class="image-caption">
+                            Experimental AI-processed output
+                        </p>
+
+                        <a
+                            id="downloadEnhanced"
+                            href="#"
+                            download="ClearVision-AI-Enhanced.png"
+                            class="download-btn hidden"
+                        >
+                            ↓ Download enhanced image
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="image-warning">
+                    <strong>Important:</strong>
+                    Enhancement can introduce artifacts or visual changes.
+                    Never treat an enhanced image as proof of actual road
+                    visibility or as a substitute for direct observation.
+                </div>
+
+            </section>
+
+
+            <!-- IMAGE METRICS -->
+            <div class="report-block">
+
+                <div class="subsection-heading">
+
+                    <div>
+                        <span class="panel-topline-text">
+                            VISION METRICS / 03
+                        </span>
+
+                        <h3>Image condition metrics</h3>
+                    </div>
+
+                    <p>
+                        Image-derived indicators, not calibrated
+                        atmospheric measurements.
+                    </p>
+
+                </div>
+
+
+                <div class="result-grid">
+
+                    <article class="result-card">
+                        <span class="metric-icon">◐</span>
+                        <p>Brightness</p>
+                        <h3 id="brightness">--</h3>
+                        <small>IMAGE LEVEL</small>
+                    </article>
+
+                    <article class="result-card">
+                        <span class="metric-icon">◒</span>
+                        <p>Contrast</p>
+                        <h3 id="contrast">--</h3>
+                        <small>IMAGE LEVEL</small>
+                    </article>
+
+                    <article class="result-card">
+                        <span class="metric-icon">◍</span>
+                        <p>Saturation</p>
+                        <h3 id="saturation">--</h3>
+                        <small>IMAGE LEVEL</small>
+                    </article>
+
+                    <article class="result-card">
+                        <span class="metric-icon">≋</span>
+                        <p>Haze indicator</p>
+                        <h3 id="hazeIndicator">--</h3>
+                        <small>HEURISTIC SCORE</small>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK AND VISIBILITY -->
+            <div class="risk-card">
+
+                <div class="risk-detail">
+                    <span>ESTIMATED VISIBILITY</span>
+                    <h3 id="visibility">--</h3>
+                    <p>Visual estimate from the uploaded image.</p>
+                </div>
+
+                <div class="risk-detail risk-highlight">
+                    <span>PRELIMINARY RISK CATEGORY</span>
+                    <h3 id="risk">--</h3>
+                    <p>Heuristic category. Not a certified safety prediction.</p>
+                </div>
+
+            </div>
+
+
+            <p id="analysisWarning" class="warning-text" role="note"></p>
+
+
+            <!-- ADAPTION AI RECOMMENDATIONS -->
+            <section class="ai-card">
+
+                <div class="ai-card-heading">
+
+                    <span class="ai-icon">✳</span>
+
+                    <div>
+                        <span class="panel-topline-text">
+                            ADAPTION AI / 04
+                        </span>
+
+                        <h3>AI safety recommendations</h3>
+                    </div>
+
+                    <span class="ai-label">AI GENERATED</span>
+
+                </div>
+
+                <div
+                    id="recommendation"
+                    class="recommendation-text"
+                    aria-live="polite"
+                >
+                    Recommendations will appear here.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section page-wrap" id="about">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    THE CLEARVISION APPROACH
+                </span>
+
+                <h2>
+                    One image.<br>
+                    <span>A clearer perspective.</span>
+                </h2>
+
+                <p>
+                    Computer vision, experimental image enhancement
+                    and AI-generated guidance come together in one
+                    simple workflow.
+                </p>
+
+            </div>
+
+
+            <div class="about-steps">
+
+                <article>
+                    <b>01</b>
+                    <span>▧</span>
+                    <h3>Capture</h3>
+                    <p>
+                        Provide a road scene as a JPG, PNG or WEBP image.
+                    </p>
+                </article>
+
+                <article>
+                    <b>02</b>
+                    <span>⌁</span>
+                    <h3>Understand</h3>
+                    <p>
+                        Review image metrics, estimated visibility
+                        and preliminary risk.
+                    </p>
+                </article>
+
+                <article>
+                    <b>03</b>
+                    <span>✳</span>
+                    <h3>Review</h3>
+                    <p>
+                        Read AI-generated safety suggestions alongside
+                        the original image.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY DISCLAIMER -->
+        <section class="disclaimer page-wrap">
+
+            <span>!</span>
+
+            <p>
+                <strong>Safety and accuracy notice</strong>
+                <br>
+                Extravagant ClearVision AI provides heuristic visual
+                estimates from a single image. It is not a calibrated
+                atmospheric visibility instrument or certified road-safety
+                system. AI-enhanced images may contain artifacts. Always
+                rely on direct observation, official alerts and local
+                traffic guidance.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+<!-- INFINITE NAME MARQUEE -->
+<section class="name-marquee" aria-label="Created by Saurabh Tiwari">
+    <div class="marquee-track">
+
+        <div class="marquee-content">
+            <span>SAURABH TIWARI</span>
+            <span class="marquee-star">✳</span>
+            <span>CREATIVE DEVELOPER</span>
+            <span class="marquee-star">✳</span>
+            <span>SAURABH TIWARI</span>
+            <span class="marquee-star">✳</span>
+            <span>AI ENTHUSIAST</span>
+            <span class="marquee-star">✳</span>
+        </div>
+
+        <div class="marquee-content" aria-hidden="true">
+            <span>SAURABH TIWARI</span>
+            <span class="marquee-star">✳</span>
+            <span>CREATIVE DEVELOPER</span>
+            <span class="marquee-star">✳</span>
+            <span>SAURABH TIWARI</span>
+            <span class="marquee-star">✳</span>
+            <span>AI ENTHUSIAST</span>
+            <span class="marquee-star">✳</span>
+        </div>
+
+    </div>
+</section>
+
+    <footer class="footer">
+
+        <div class="footer-main page-wrap">
+
+            <a class="brand footer-brand" href="#home">
+
+                <span class="brand-symbol">◉</span>
+
+                <span class="brand-copy">
+                    <strong>EXTRAVAGANT</strong>
+                    <span>CLEARVISION <b>AI</b></span>
+                </span>
+
+            </a>
+
+            <p>See beyond the fog. Drive with awareness.</p>
+
+            <a href="#home" class="back-top">
+                BACK TO TOP ↑
+            </a>
+
+        </div>
+
+
+        <div class="footer-bottom page-wrap">
+
+            <span>
+                Built with Python, Flask, OpenCV, DehazeFormer & Adaption AI
+            </span>
+
+            <span>
+                © 2026 Extravagant ClearVision AI
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+    defer
+></script>
+
+</body>
+</html>
