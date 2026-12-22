@@ -1,5 +1,6 @@
 
 import argparse
+import os
 import cv2
 import torch
 import torch.nn.functional as F
@@ -10,8 +11,18 @@ from collections import OrderedDict
 from models import dehazeformer_s
 
 
+# Keep CPU usage controlled on Render
+CPU_THREADS = min(os.cpu_count() or 1, 4)
+torch.set_num_threads(CPU_THREADS)
+torch.set_num_interop_threads(1)
+cv2.setNumThreads(2)
+
+# Maximum image dimension during model inference
+MAX_SIDE = 1280
+
+
 def load_model(checkpoint_path, device):
-    print("Loading DehazeFormer-S Outdoor...")
+    print("Loading DehazeFormer-S Outdoor...", flush=True)
 
     model = dehazeformer_s()
 
@@ -33,7 +44,7 @@ def load_model(checkpoint_path, device):
     model.to(device)
     model.eval()
 
-    print("Model loaded successfully!")
+    print("Model loaded successfully!", flush=True)
     return model
 
 
@@ -46,7 +57,28 @@ def enhance_image(model, input_path, output_path, device):
 
     original_height, original_width = image.shape[:2]
 
-    print("Original dimensions:", original_width, "x", original_height)
+    print(
+        f"Original dimensions: {original_width} x {original_height}",
+        flush=True
+    )
+
+    # Reduce processing resolution when image is very large.
+    scale = min(1.0, MAX_SIDE / max(original_width, original_height))
+
+    if scale < 1.0:
+        new_width = max(32, int(original_width * scale))
+        new_height = max(32, int(original_height * scale))
+
+        image = cv2.resize(
+            image,
+            (new_width, new_height),
+            interpolation=cv2.INTER_AREA
+        )
+
+    print(
+        f"Processing dimensions: {image.shape[1]} x {image.shape[0]}",
+        flush=True
+    )
 
     # BGR to RGB
     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
@@ -59,7 +91,7 @@ def enhance_image(model, input_path, output_path, device):
         np.ascontiguousarray(image.transpose(2, 0, 1))
     ).unsqueeze(0).to(device)
 
-    # Pad to multiples of 32
+    # Pad dimensions to multiples of 32
     _, _, height, width = tensor.shape
 
     pad_height = (32 - height % 32) % 32
@@ -72,17 +104,12 @@ def enhance_image(model, input_path, output_path, device):
             mode="reflect"
         )
 
-    print("Padded dimensions:", tensor.shape[3], "x", tensor.shape[2])
-
-    print("Running DehazeFormer inference...")
+    print("Running DehazeFormer inference...", flush=True)
 
     with torch.inference_mode():
         output = model(tensor)
 
-    # Remove padded regions
     output = output[:, :, :height, :width]
-
-    # Convert [-1, 1] to [0, 1]
     output = output.clamp(-1.0, 1.0)
     output = (output + 1.0) / 2.0
 
@@ -98,20 +125,24 @@ def enhance_image(model, input_path, output_path, device):
     # RGB to BGR
     result = cv2.cvtColor(result, cv2.COLOR_RGB2BGR)
 
-    # Save output
+    # Restore original image dimensions
+    if result.shape[:2] != (original_height, original_width):
+        result = cv2.resize(
+            result,
+            (original_width, original_height),
+            interpolation=cv2.INTER_CUBIC
+        )
+
     Path(output_path).parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    success = cv2.imwrite(str(output_path), result)
-
-    if not success:
+    if not cv2.imwrite(str(output_path), result):
         raise RuntimeError("Failed to save enhanced image.")
 
-    print("Dehazing completed!")
-    print("Output dimensions:", result.shape[1], "x", result.shape[0])
-    print("Saved:", output_path)
+    print("Dehazing completed!", flush=True)
+    print("Saved:", output_path, flush=True)
 
 
 def main():
@@ -145,7 +176,8 @@ def main():
         "cuda" if torch.cuda.is_available() else "cpu"
     )
 
-    print("Device:", device)
+    print("Device:", device, flush=True)
+    print("CPU threads:", CPU_THREADS, flush=True)
 
     model = load_model(checkpoint, device)
 
