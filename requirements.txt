@@ -1,8 +1,7 @@
 flask
-opencv-python-headless
+opencv-python
 numpy
 pillow
 python-dotenv
 adaption
 gunicorn
-timm==0.9.16
