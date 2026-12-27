@@ -1,0 +1,7 @@
+[submodule "DehazeFormer"]
+	path = DehazeFormer
+	url = https://github.com/saurabh-tiwari-1/DehazeFormer.git
+
+[submodule "FFA-Net"]
+	path = FFA-Net
+	url = https://github.com/zhilin007/FFA-Net.git
