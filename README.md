@@ -1,160 +1,139 @@
-# 🚗 Extravagant ClearVision AI
+# Extravagant ClearVision AI
 
-### AI-Powered Road Visibility Enhancement & Intelligent Safety Analysis
+An experimental road-image enhancement and visual-analysis web application built with Flask, OpenCV, and optional AI-assisted recommendations.
 
-Extravagant ClearVision AI is an AI-powered road visibility enhancement platform designed to improve foggy road images, analyze visibility conditions, and generate intelligent road-safety insights.
+> **Safety notice:** This project analyses uploaded images. Its heuristic scores are not calibrated atmospheric visibility measurements and must not be used to make safety-critical driving decisions.
 
-## 🌟 Features
+## Features
 
-- **AI Image Dehazing:** Removes fog and haze from road images.
-- **Image Enhancement:** Improves image clarity, contrast and visibility.
-- **Visibility Analysis:** Evaluates image brightness, contrast, saturation and haze indicators.
-- **AI-Powered Safety Report:** Uses Adaption API to interpret computer-vision metrics and generate understandable safety insights.
-- **Risk Assessment:** Provides visibility-based risk explanations.
-- **Web Interface:** Upload images and view enhanced results.
-- **Live Deployment:** Access the application online.
+- Upload JPG, JPEG, PNG, or WebP road images (up to 10 MB).
+- Calculate brightness, contrast, saturation, and a heuristic haze indicator.
+- Generate an enhanced image using DehazeFormer when its inference code and runtime are available.
+- Fall back to a portable OpenCV dehazing pipeline when DehazeFormer is unavailable or fails.
+- Optionally generate plain-language recommendations through the Adaption API.
+- Display image-analysis metrics, recommendations, and the enhanced result in the web interface.
 
-## 🛠️ Tech Stack
+## Technology
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Flask | Web framework |
-| PyTorch | Deep learning |
-| DehazeFormer | Image dehazing |
-| OpenCV | Image processing |
-| HTML, CSS, JavaScript | Frontend |
-| Adaption API | AI-powered analysis |
-| Render | Cloud deployment |
-| Git & GitHub | Version control |
+- Python and Flask
+- OpenCV and NumPy
+- DehazeFormer (optional model-based path)
+- Adaption API (optional recommendation service)
+- HTML, CSS, and JavaScript
 
-## 🏗️ System Architecture
+## Project workflow
 
-1. User uploads a foggy road image.
-2. Flask receives and validates the image.
-3. Computer vision engine processes the image.
-4. Image enhancement and visibility metrics are generated.
-5. Relevant metrics are sent to Adaption API.
-6. Adaption generates an AI-powered explanation and safety report.
-7. The dashboard displays the original image, enhanced image and analysis.
+1. The Flask app validates and stores the uploaded image temporarily.
+2. OpenCV computes heuristic image indicators.
+3. The enhancement module attempts DehazeFormer if its inference script is present.
+4. If the model path is unavailable, the app uses the included OpenCV-based dehazing implementation.
+5. Adaption recommendations are requested when an API key is configured. If that service is unavailable, image analysis and enhancement continue.
+6. The browser displays the metrics and generated image.
 
-## 📸 Screenshots
-
-### Homepage
-![Homepage](screenshots/homepage.png)
-
-### Image Upload
-![Image Upload](screenshots/image-upload.png)
-
-### Enhanced Image
-![Enhanced Image](screenshots/enhanced-result.png)
-
-### AI Analysis
-![AI Analysis](screenshots/ai-analysis.png)
-
-## ⚙️ Installation and Setup
+## Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/saurabh-tiwari-1/Extravagant-ClearVision-AI.git
 cd Extravagant-ClearVision-AI
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-```bash
-python -m venv venv
-```
+Windows PowerShell:
 
-Activate it:
-
-Windows:
-```bash
-venv\Scripts\activate
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 Linux/macOS:
+
 ```bash
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 ### 4. Configure environment variables
 
-Create a `.env` file:
+Copy `.env.example` to `.env`. Add an Adaption API key only when AI-generated recommendations are needed.
 
 ```env
 ADAPTION_API_KEY=your_adaption_api_key
 ```
 
-Add any other environment variables required by your application.
+The application can still perform image analysis and image enhancement when this optional key is absent.
 
-### 5. Run the application
+### 5. Run locally
 
 ```bash
 python app.py
 ```
 
-Open:
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-```text
-http://127.0.0.1:5000
+## DehazeFormer (optional)
+
+The project does not require a separately created Windows virtual environment. The enhancement module uses the current Python interpreter by default.
+
+- If the DehazeFormer inference script and its model weights are available under `DehazeFormer/`, the app attempts to use them.
+- To use a separate interpreter, set `DEHAZE_PYTHON` to its executable path.
+- If DehazeFormer is missing, its dependencies are unavailable, or inference fails, the included OpenCV implementation is used instead.
+
+The fallback is a classical image-processing method, not a substitute for a trained deep-learning model. Results can vary by image and lighting conditions.
+
+## Deployment
+
+For a basic Flask deployment, use:
+
+**Build command**
+
+```bash
+pip install -r requirements.txt
 ```
 
-## 🤖 Adaption API Integration
+**Start command**
 
-Adaption is integrated into Extravagant ClearVision AI to provide AI-powered interpretation of computer-vision analysis.
+```bash
+gunicorn app:app
+```
 
-**How Adaption is used:**
+Configure `ADAPTION_API_KEY` in the hosting provider's environment settings when recommendations are required. Confirm the host has enough memory and processing time for image enhancement before using it with real users.
 
-- Receives visibility and image-analysis metrics.
-- Interprets the generated metrics.
-- Produces natural-language road visibility insights.
-- Generates safety recommendations based on the analysis.
+## API
 
-The API key is stored securely using environment variables.
+`POST /analyze`
 
-## 🌐 Live Demo
+Send multipart form data with an `image` field. A successful response contains:
 
-**Application:** YOUR_RENDER_DEPLOYMENT_URL
+- `analysis`: heuristic image metrics and an explicit limitations warning.
+- `recommendation`: AI-generated guidance or an availability message.
+- `enhanced_image`: URL of the generated image, when enhancement succeeds.
+- `enhancement_error`: an error message when image enhancement could not be completed.
 
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+## Showcase imagery
 
-**Demo Video:** ADD_YOUR_VIDEO_LINK
+![ClearVision road showcase](static/images/showcase/hero-road.png)
 
-## 🔐 Security
+## Security and privacy
 
-- API credentials are stored in environment variables.
-- Sensitive files are excluded using `.gitignore`.
-- `.env.example` is provided for configuration reference.
+- Keep `.env` and API credentials out of Git.
+- Uploaded source images are deleted after request processing.
+- Generated result images are stored under the ignored `uploads/` directory.
+- Do not upload private, sensitive, or personally identifying images.
+- Review hosting storage and retention settings before deploying publicly.
 
-## 🚀 Future Scope
+## Developer
 
-- Real-time road visibility monitoring.
-- Video-based fog detection.
-- Weather data integration.
-- Advanced road hazard detection.
-- Mobile application integration.
-- Improved image enhancement and super-resolution.
-
-## 👨‍💻 Developer
-
-**Saurabh Tiwari**
-
+**Saurabh Tiwari**  
 B.Tech Computer Science & Engineering
 
-GitHub: https://github.com/saurabh-tiwari-1
-
-## 🏆 Hackathon
-
-Built for **Build with Adaption Hack Sprint**, organized by Adaption in collaboration with Google Student Ambassador India and GDG On Campus IIMT, Meerut.
-
----
-
-*Making road visibility smarter through AI and computer vision.*
+[GitHub profile](https://github.com/saurabh-tiwari-1) · [Repository](https://github.com/saurabh-tiwari-1/Extravagant-ClearVision-AI)
