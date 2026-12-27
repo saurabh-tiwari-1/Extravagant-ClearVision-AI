@@ -6,6 +6,8 @@ load_dotenv()
 
 
 def get_ai_recommendation(analysis):
+    """Generate road-safety recommendations using the Adaption API."""
+
     # Import the optional SDK only when recommendations are requested, so
     # image analysis and enhancement can still start without that package.
     try:
@@ -14,11 +16,6 @@ def get_ai_recommendation(analysis):
         raise RuntimeError(
             "The Adaption SDK is not installed; AI recommendations are unavailable."
         ) from error
-
-    """
-    Generate road safety recommendations
-    using the Adaption API.
-    """
 
     api_key = os.getenv("ADAPTION_API_KEY")
 
