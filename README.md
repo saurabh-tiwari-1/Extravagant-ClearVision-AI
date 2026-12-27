@@ -35,7 +35,7 @@ An experimental road-image enhancement and visual-analysis web application built
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/saurabh-tiwari-1/Extravagant-ClearVision-AI.git
+git clone --recurse-submodules https://github.com/saurabh-tiwari-1/Extravagant-ClearVision-AI.git
 cd Extravagant-ClearVision-AI
 ```
 
@@ -80,15 +80,15 @@ python app.py
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-## DehazeFormer (optional)
+## DehazeFormer integration status
 
-The project does not require a separately created Windows virtual environment. The enhancement module uses the current Python interpreter by default.
+The repository pins the DehazeFormer and FFA-Net source repositories as Git submodules. Clone with `--recurse-submodules` to fetch them.
 
-- If the DehazeFormer inference script and its model weights are available under `DehazeFormer/`, the app attempts to use them.
-- To use a separate interpreter, set `DEHAZE_PYTHON` to its executable path.
-- If DehazeFormer is missing, its dependencies are unavailable, or inference fails, the included OpenCV implementation is used instead.
+The pinned DehazeFormer code provides a dataset-evaluation script (`test.py`), not a single-image command-line inference interface. The web app therefore uses the included OpenCV dehazing fallback by default. Do not point the web app at DehazeFormer's `test.py`, because that script expects a dataset and ground-truth images.
 
-The fallback is a classical image-processing method, not a substitute for a trained deep-learning model. Results can vary by image and lighting conditions.
+A compatible single-image runner can be supplied through `DEHAZE_INFERENCE_SCRIPT`. It must accept `--input` and `--output` arguments and write the processed image to the requested output path. Set `DEHAZE_PYTHON` to an interpreter that has that runner's dependencies installed. The model checkpoint must be present separately; model weights are intentionally not committed to Git.
+
+The FFA-Net source is retained as a research reference and is not currently called by the web application.
 
 ## Deployment
 
