@@ -13,6 +13,7 @@ dehaze_env/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Uploads
 uploads/*

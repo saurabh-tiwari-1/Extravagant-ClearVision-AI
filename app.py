@@ -103,8 +103,18 @@ def analyze():
         # Step 1: Computer Vision Analysis
         analysis = analyze_image(filepath)
 
-        # Step 2: Adaption AI Recommendations
-        recommendation = get_ai_recommendation(analysis)
+        # Step 2: Optional Adaption AI recommendations.
+        # Image analysis and enhancement should still work when the external
+        # AI service is unavailable or its API key has not been configured.
+        try:
+            recommendation = get_ai_recommendation(analysis)
+        except Exception:
+            app.logger.exception("Adaption recommendation generation failed")
+            recommendation = (
+                "AI recommendations are temporarily unavailable. "
+                "The computer-vision analysis and enhanced image are still "
+                "available below."
+            )
 
         # Step 3: Fog Enhancement
         try:
