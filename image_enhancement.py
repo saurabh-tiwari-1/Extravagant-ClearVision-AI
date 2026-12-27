@@ -12,8 +12,12 @@ from dehazing import dehaze_image as classical_dehaze_image
 logger = logging.getLogger(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DEHAZE_SCRIPT = os.path.join(
-    BASE_DIR, "DehazeFormer", "infer_image.py"
+# The pinned research repository provides dataset evaluation, not a
+# single-image web inference CLI. A compatible custom runner can be supplied
+# through DEHAZE_INFERENCE_SCRIPT; otherwise the OpenCV fallback is used.
+DEHAZE_SCRIPT = os.getenv(
+    "DEHAZE_INFERENCE_SCRIPT",
+    os.path.join(BASE_DIR, "DehazeFormer", "infer_image.py")
 )
 # Use the current app interpreter by default. Set DEHAZE_PYTHON only when
 # DehazeFormer needs a separate environment on the deployment machine.
